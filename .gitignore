@@ -1,0 +1,13 @@
+/build/
+/dist/
+/.sparkle/
+.DS_Store
+._*
+*.p12
+*.key
+*private-key*
+*.mobileprovision
+*.notary.json
+Preferences.plist
+Recovery/
+*.before-*
