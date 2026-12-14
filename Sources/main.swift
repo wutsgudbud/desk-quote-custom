@@ -2145,6 +2145,9 @@ private struct DeskQuoteTextPane: View {
     let id: UUID
     let quote: Quote
 
+    @State private var showingFontBrowser = false
+    @State private var pendingFontFamily: String? = nil
+
     private var appearance: DeskQuoteDesktopStyle { quote.desktopStyle ?? .global }
 
     var body: some View {
@@ -2192,15 +2195,8 @@ private struct DeskQuoteTextPane: View {
         return VStack(alignment: .leading, spacing: 8) {
             LabeledContent("Family") {
                 Button(family + "…") {
-                    guard let name = DeskQuoteFontBrowser.choose(model: model, current: family) else { return }
-                    let members = NSFontManager.shared.availableMembers(ofFontFamily: name) ?? []
-                    let face = appearance.font.fontDescriptor.object(forKey: .face) as? String
-                    let match = members.first { $0.count > 1 && ($0[1] as? String) == face }
-                        ?? members.first { $0.count > 1 && ($0[1] as? String) == "Regular" }
-                        ?? members.first
-                    if let fontName = match?.first as? String {
-                        model.desktopStyle(id, \.fontName).wrappedValue = fontName
-                    }
+                    pendingFontFamily = nil
+                    showingFontBrowser = true
                 }.help("Search installed fonts and manage favourites")
             }
             Picker("Style", selection: model.desktopStyle(id, \.fontName)) {
@@ -2220,6 +2216,35 @@ private struct DeskQuoteTextPane: View {
             ColorPicker("Colour", selection: Binding(get: { Color(nsColor: appearance.color) }, set: { value in
                 model.desktopStyle(id, \.rgba).wrappedValue = DeskQuoteDesktopStyle.rgba(from: NSColor(value))
             }), supportsOpacity: true)
+        }
+        // Present from SwiftUI without starting a nested AppKit modal event loop.
+        .sheet(isPresented: $showingFontBrowser, onDismiss: applyPendingFontFamily) {
+            VStack(alignment: .leading, spacing: 0) {
+                Text("Choose font").font(.headline)
+                    .padding(.horizontal, 16).padding(.top, 16)
+                DeskQuoteFontBrowser(model: model, current: family) { name in
+                    pendingFontFamily = name
+                    showingFontBrowser = false
+                }
+            }
+        }
+    }
+
+    private func applyPendingFontFamily() {
+        let selection = pendingFontFamily
+        pendingFontFamily = nil
+        guard let name = selection,
+              let current = model.quotes.first(where: { $0.id == id }),
+              current.richRuns == nil else { return }
+        let font = (current.desktopStyle ?? .global).font
+        guard name != font.familyName else { return }
+        let members = NSFontManager.shared.availableMembers(ofFontFamily: name) ?? []
+        let face = font.fontDescriptor.object(forKey: .face) as? String
+        let match = members.first { $0.count > 1 && ($0[1] as? String) == face }
+            ?? members.first { $0.count > 1 && ($0[1] as? String) == "Regular" }
+            ?? members.first
+        if let fontName = match?.first as? String {
+            model.desktopStyle(id, \.fontName).wrappedValue = fontName
         }
     }
 
