@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>BundleIdentifier</key>
+	<string>io.github.wutsgudbud.desk-quote-custom</string>
+	<key>FeedURL</key>
+	<string>https://wutsgudbud.github.io/desk-quote-custom/appcast.xml</string>
+	<key>Owner</key>
+	<string>wutsgudbud</string>
+	<key>PublicKey</key>
+	<string>qIlg7kiU9NXApdVtOrhFL8R84Yw+4fsDOkbbSWdYEkk=</string>
+	<key>Repository</key>
+	<string>desk-quote-custom</string>
+</dict>
+</plist>

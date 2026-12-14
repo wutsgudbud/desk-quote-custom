@@ -1,0 +1,7 @@
+# Desk Quote — customized edition
+
+A native macOS menu-bar application for customizable desktop quotes, based on [Desk Quote](https://github.com/gnapse/desk-quote) by Ernesto García (gnapse). The original idea, desktop-overlay foundation, app structure and original icon are credited to García. This extensively modified, unofficial edition is not an upstream release and does not imply endorsement. The original [MIT licence](LICENSE) remains intact. See [CREDITS.txt](CREDITS.txt) for attribution, including [Sparkle](https://sparkle-project.org/).
+
+Features include multiple independent overlays, rich text, typography, positioning, adaptive contrast, custom shadows, quote rotation, local backups, native settings, and a stationary fade after unlocking. This edition adds a native Sparkle update section. No account, analytics, advertising or quote upload is implemented by the application. Optional update checks contact the configured HTTPS feed; downloads contact GitHub. Normal HTTP request metadata is visible to those services. System profiling and silent installation are disabled.
+
+This repository is source and release tooling only. Never upload personal portable backups, settings, recovery data, exported keys or developer certificates. The source template starts with a generic sample quote. The first public release requires successful local build, Developer ID signing, notarization and testing. The intended deployment target is macOS 14.0+ on Intel and Apple silicon; runtime compatibility is not yet verified. See [SETUP.txt](SETUP.txt) for instructions.

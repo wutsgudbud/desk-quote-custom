@@ -1,0 +1,12 @@
+Desk Quote — unofficial customized edition
+
+Original project: Desk Quote by Ernesto García (gnapse)
+https://github.com/gnapse/desk-quote
+The original idea, desktop-overlay foundation, initial app structure and app icon
+are credited to García. This extensively modified edition is not an official
+upstream release and does not imply the original author's endorsement.
+The original MIT licence and copyright notice are included verbatim.
+
+Software updates: Sparkle, by Andy Matuschak and the Sparkle Project contributors.
+https://sparkle-project.org/ — https://github.com/sparkle-project/Sparkle
+Sparkle's licence accompanies the bundled framework.

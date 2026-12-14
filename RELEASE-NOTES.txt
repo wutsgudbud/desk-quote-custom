@@ -1,0 +1,4 @@
+Initial customized release.
+Multiple independent desktop quotes, rich text styling, native settings and local backup and recovery.
+Includes instant visibility changes and a subtle fade after unlocking.
+Adds optional software update checks powered by Sparkle.
