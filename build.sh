@@ -10,11 +10,6 @@ version=${1:-1.0.0}; build=${2:-1}; mode=${3:-preview}
 vendor="$PWD/.sparkle/2.11.0"
 [[ -d "$vendor/Sparkle.framework" ]] || { echo 'Run setup.sh first.'; exit 1; }
 config() { /usr/libexec/PlistBuddy -c "Print $1" ReleaseConfig.plist; }
-identity=-
-if [[ "$mode" == production ]]; then
-  identity=${DESKQUOTE_SIGN_IDENTITY:?Set DESKQUOTE_SIGN_IDENTITY to your Developer ID Application identity.}
-  [[ "$identity" == 'Developer ID Application:'* ]] || { echo 'Use a Developer ID Application identity.'; exit 1; }
-fi
 out="$PWD/build/$mode-$version-$build"
 [[ ! -e "$out" ]] || { echo "Build already exists: $out. Move it aside or choose a new build number."; exit 1; }
 mkdir -p "$PWD/build"
@@ -35,7 +30,7 @@ assert c['BundleIdentifier']==f"io.github.{c['Owner']}.desk-quote-custom" and c[
 assert c['FeedURL']==f"https://{c['Owner']}.github.io/{c['Repository']}/appcast.xml"
 assert len(base64.b64decode(c['PublicKey'],validate=True))==32
 # Preview and production use different preference domains, feeds and recovery folders.
-# Preview never checks the public feed automatically; use the production build to test live updates.
+# Preview uses a separate feed and preference domain.
 p.update(CFBundleIdentifier=c['BundleIdentifier']+('.preview' if mode=='preview' else ''),CFBundleShortVersionString=v,CFBundleVersion=b,SUFeedURL=c['FeedURL'],SUPublicEDKey=c['PublicKey'])
 if mode=='preview':
     p['CFBundleName']='Desk Quote Preview'
@@ -57,15 +52,7 @@ rm "$work/DeskQuote-arm64" "$work/DeskQuote-x86_64"
 # Sign nested code first. Do not use --deep to sign. Preserve upstream helper entitlements.
 framework="$c/Frameworks/Sparkle.framework"; inner="$framework/Versions/B"
 sign() {
-  if [[ "$mode" == production ]]; then
-    if [[ "$1" == */Downloader.xpc ]]; then
-      /usr/bin/codesign --force --sign "$identity" --options runtime --timestamp --preserve-metadata=entitlements "$1"
-    else
-      /usr/bin/codesign --force --sign "$identity" --options runtime --timestamp "$1"
-    fi
-  else
-    /usr/bin/codesign --force --sign - --preserve-metadata=entitlements "$1"
-  fi
+  /usr/bin/codesign --force --sign - --preserve-metadata=entitlements "$1"
 }
 if [[ -d "$inner/XPCServices" ]]; then
   while IFS= read -r -d '' service; do sign "$service"; done < <(find "$inner/XPCServices" -maxdepth 1 -type d -name '*.xpc' -print0)
@@ -74,11 +61,7 @@ fi
 sign "$inner/Autoupdate"
 sign "$inner/Updater.app"
 sign "$framework"
-if [[ "$mode" == production ]]; then
-  /usr/bin/codesign --force --sign "$identity" --options runtime --timestamp "$app"
-else
-  /usr/bin/codesign --force --sign - "$app"
-fi
+/usr/bin/codesign --force --sign - "$app"
 /usr/bin/codesign --verify --deep --strict --verbose=2 "$app"
 xcrun lipo "$c/MacOS/DeskQuote" -verify_arch arm64 x86_64
 xcrun lipo "$inner/Sparkle" -verify_arch arm64 x86_64

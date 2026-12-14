@@ -1,142 +1,75 @@
-DESK QUOTE — RELEASE EDITION
-============================
-This is the customized Desk Quote source with Sparkle integration, isolated
-storage, and release tooling. It is an unofficial derivative of the MIT-licensed
-Desk Quote project. See CREDITS.txt and LICENSE.
+DESK QUOTE — FREE RELEASE EDITION
+================================
+Unofficial customized derivative of the MIT-licensed Desk Quote by Ernesto
+García (gnapse). See LICENSE, CREDITS.txt and README.md.
 
-1. LOCAL PREVIEW (free, no public upload)
-Keep your old personal ZIP in iCloud. Extract this folder to Downloads (or a
-local development folder). Run in Terminal:
+1. DEVELOPMENT
+Keep this project in a stable private local folder. Run bash setup.sh only
+for initial setup or to restore the pinned Sparkle dependency. Retain the
+same ReleaseConfig.plist, bundle identifier, feed URL and signing key.
+Setup builds an initial preview; if it already exists, choose a new build
+number instead. On a new Mac restore the original signing key before signing.
 
-  cd ~/Downloads/DeskQuote-Release
-  bash setup.sh
+2. FREE SIGNING AND RELEASES
+No paid Apple account is required. Both channels use ad-hoc code signing,
+EdDSA update and feed signatures, and metadata-minimized ZIP packaging.
+These are NOT Apple Developer ID signed or notarized builds. Gatekeeper may
+restrict initial installation; do not disable it or remove quarantine to
+work around a failure. Test on a clean Mac before general distribution.
+Intel and arm64 are built targeting macOS 14; test actual OS/CPU combinations.
 
-Enter your own GitHub username and repository name (default desk-quote-custom).
-The script obtains the pinned stable Sparkle 2.11.0 archive from its official
-GitHub release, verifies the published SHA-256 asset digest, and creates an
-app-specific update-signing key in your macOS login Keychain. The public key
-and stable identifier are saved to ReleaseConfig.plist. If any check fails,
-stop; do not disable security checks or download from unofficial sites.
-It builds both architectures targeting macOS 14; a compiler error stops the
-build without affecting the old app. If you already built successfully, rerun
-with a new build number or move the old preview build aside before rebuilding.
+Write release notes in RELEASE-NOTES.txt, then run, for example:
+  bash release.sh 1.0.0 5 RELEASE-NOTES.txt production
+Use a new, increasing build number for every release. Production uses the
+stable bundle ID and appcast.xml; preview uses .preview and preview-appcast.xml.
+For a test build, pass preview instead of production. Never upload a preview
+as a production release or use a production feed for preview packages.
+The script compiles fresh, verifies signatures, signs the ZIP and feed,
+and writes dist/production-VERSION-BUILD/. Nothing is uploaded automatically.
 
-Quit your existing Desk Quote normally. Open the new preview using:
+3. PUBLICATION
+Review release notes, archive contents and signatures for private data before
+uploading. Follow UPLOAD.txt in the release folder: create the exact release
+tag, upload only the app ZIP, verify the downloaded bytes, then upload the
+unchanged signed XML to docs/ on main. Never edit signed XML or overwrite an
+existing published asset. GitHub Pages serves docs/ from main via HTTPS.
+Use bash export-public-source.sh /path/to/new-folder to stage source only;
+review before publishing. Never upload the full development or backup folder.
+Keep the original MIT licence and credit. Use a private/noreply commit email.
 
-  open ~/Downloads/DeskQuote-Release/build/preview-1.0.0-1/DeskQuote.app
+4. INSTALLATION AND PERSONAL SETTINGS
+Quit all editions before switching. Export personal quotes and settings using
+General > Backup > Export in the old app. Keep that JSON private. Install
+one production DeskQuote.app in ~/Applications, then import the JSON via
+General > Backup > Import. Verify quotes, formatting, positions and effects;
+re-enable launch at login only for the production app. Test updates and restart.
+Do not delete the old app or test builds until migration and backups are verified.
+The stable preferences domain is the production bundle identifier; recovery is
+~/Library/Application Support/<bundle-id>. Preview storage is separate.
 
-Open Settings > General from the menu bar. Look for Check for Updates, the
-version number, and Check for updates automatically. Verify typography,
-positioning, saving, hide/show and unlock fade. The preview has its own bundle
-identifier and recovery folder, starts fresh, and does not enable automatic
-checks by default. The manual check will fail until a preview feed exists.
-Do not run both copies together or enable login on the preview. You can quit
-it and reopen the original app at any time. To move quotes later, use the
-old app's General > Export, then Import into the new edition. Do not share
-that JSON file. Never copy the old preference domain wholesale.
-
-2. HOSTING (free)
-Create a PUBLIC GitHub repository at https://github.com/new with the same name
-as ReleaseConfig.plist. Export an allowlisted source-only folder using:
-
-  bash export-public-source.sh ~/Desktop/DeskQuote-Public-Source
-
-Review the folder before uploading its contents (including .gitignore and
-docs/.nojekyll). Keep that folder separate from personal backups. In GitHub,
-Settings > Pages > Build
-and deployment > Deploy from a branch, choose main and /docs. The appcast URL
-is defined in ReleaseConfig.plist. Never rename the account or repository
-casually after distributing the app; installed copies depend on the URL.
-The key and public bundle identifier must also remain stable across releases.
-The public ReleaseConfig.plist contains no private key. Keep .gitignore.
-An optional initial docs/index.html is included, so Pages can be enabled.
-
-3. PRODUCTION SIGNING (for normal Gatekeeper-trusted distribution)
-Apple Developer Program membership (normally US$99/year; regional pricing
-may vary) is needed for Developer ID signing and notarization. You can test
-the preview free; do not expect ad-hoc signed downloads to work normally on
-other Macs. See https://developer.apple.com/programs/ and
-https://developer.apple.com/help/account/certificates/create-developer-id-certificates/.
-Install the Developer ID Application certificate and private key in Keychain.
-Run security find-identity -v -p codesigning to see its exact identity name.
-Install/configure Apple's notarization tools and store your credentials with
-xcrun notarytool store-credentials. Follow its prompts; do not send credentials
-in chat or put them in scripts. See Apple's notarization documentation below.
-In Terminal, set (replace the sample strings):
-
-  export DESKQUOTE_SIGN_IDENTITY='Developer ID Application: YOUR NAME (TEAMID)'
-  export DESKQUOTE_NOTARY_PROFILE='YOUR-KEYCHAIN-PROFILE'
-
-4. PREPARE A RELEASE
-Write release notes in a plain text file, then run:
-
-  bash release.sh 1.0.0 1 RELEASE-NOTES.txt
-
-The script builds and signs a fresh app (not the installed one), submits a ZIP
-to Apple for notarization, staples and verifies the ticket, then creates the
-final distribution ZIP and an EdDSA-signed appcast. If any step fails, nothing
-is uploaded. The ZIP contains only DeskQuote.app with its licences, never
-personal settings. The output is dist/production-1.0.0-1/. If a build exists
-from a failed release attempt, move that build directory aside before retrying.
-
-For a local free test release only:
-  bash release.sh 1.0.1 2 RELEASE-NOTES.txt preview
-The preview uses a separate .preview identifier, preview-appcast.xml and
-preview release tag. Do not share it with other users or publish it to the
-production feed. Ad-hoc Sparkle installation may be limited by macOS; don't
-bypass Gatekeeper. Test the production installation end-to-end before launch.
-
-5. PUBLISH (manual, deliberately no automatic upload)
-Open the output's UPLOAD.txt. In your repository's Releases, create a release
-with the exact tag it specifies. Upload only its app ZIP asset (not the
-personal backup). Verify it can be downloaded. Then add the exact signed XML
-file to the repository's docs/ folder on the main branch. Do not edit signed
-XML: even an extra newline invalidates the signature. Wait for Pages to deploy,
-then check the feed URL. The feed lists the latest build; keep earlier assets
-and tags for recovery, never replace existing release assets with new bytes.
-
-6. TEST BEFORE SHARING
-Use a clean Mac or test account, install the signed v1.0.0 into Applications
-and make a sample quote. Prepare v1.0.1 with build 2; publish it in the same
-feed. Click Check for Updates in the installed v1.0.0, verify the release
-notes, install, relaunch, and confirm the sample quote and preferences survive.
-Test automatic checks (Sparkle schedules them approximately daily), toggle off,
-relaunch, check persistence; verify both architecture/OS combinations you claim,
-plus login item, sleep/wake, and resource consumption. Do not advertise macOS
-14/Intel as tested until tested. Check signatures and Gatekeeper on a clean Mac.
-
-7. SUBSEQUENT UPDATES
-Modify this project (not the old ~/desk-quote-custom), update release notes,
-increase version and build number, rerun release.sh and publish the new asset
-before the signed feed. Never reuse a build number or overwrite an existing
-release. Keep the bundle ID, feed URL and public key unchanged. Updates will
-use Sparkle's own interface, not a custom downloader. Automatic installation
-is disabled; users choose when to install. No manual polling service is added.
-
-8. BACK UP THE RELEASE SYSTEM
-Keep the public source/config, release files, and original private portable
-backup independently. The old backup scripts only cover your old personal
-edition and must not be treated as release tools. Export your new quotes via
-Settings > General > Export. Save the new edition's app and source separately.
-The new recovery directory is ~/Library/Application Support/<bundle-id>.
-The new preferences domain is the configured bundle ID (preview adds .preview).
-Back up the signing key separately using Sparkle's generate_keys -x with the
-same --account value as BundleIdentifier in ReleaseConfig.plist, to a secure
-encrypted offline drive, never this repository or a shared backup. On a new
-Mac restore with generate_keys -f and compare the public key using -p before
-signing. Also securely back up the Apple signing certificate/private key.
-Enable 2FA on GitHub and Apple accounts. The scripts never export keys automatically. For a manual encrypted offline
-backup, use (replace the account and destination with your real values):
-
+5. BACKUP AND KEY RECOVERY
+Keep a private backup of the source/config, release tools, current app,
+exported personal settings and recovery snapshots. Retain the old personal
+backup as an independent recovery point. Never publish personal data.
+Back up the EdDSA private key separately on an encrypted offline volume.
+Use the exact account from ReleaseConfig.plist. For example, with the mounted
+secure volume path substituted (never export into a source folder):
   .sparkle/2.11.0/bin/generate_keys --account YOUR_BUNDLE_ID -x /Volumes/ENCRYPTED_DRIVE/DeskQuote-private-key
+On a new Mac import using the same account and -f /path/to/private-key, then
+compare generate_keys --account YOUR_BUNDLE_ID -p to PublicKey in
+ReleaseConfig.plist. Never print or share the private key. Losing it may
+prevent existing copies from accepting future updates. Keep GitHub 2FA and
+recovery codes secure and separate. The public key is not secret.
 
-Keep the exported file private. Do not upload it here, to GitHub, or to
-a public folder.
+6. TEST AND MAINTAIN
+Test manual and scheduled checks, installation, persistence of quotes, font,
+layout and effects, startup, sleep/wake and resource use. Fresh installation
+and updates on other Macs are not established by a local preview test.
+No analytics or system profiling is enabled. Update requests contact GitHub;
+ordinary connection metadata is visible to the service. Automatic installation
+is disabled. Review Sparkle releases and security advisories periodically.
 
-REFERENCES
+References:
 https://sparkle-project.org/documentation/
-https://sparkle-project.org/documentation/programmatic-setup/
-https://sparkle-project.org/documentation/preferences-ui/
 https://sparkle-project.org/documentation/publishing/
-https://developer.apple.com/documentation/security/customizing-the-notarization-workflow
-https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
+https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-site

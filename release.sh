@@ -14,8 +14,7 @@ owner=$(config Owner); repo=$(config Repository); bundle=$(config BundleIdentifi
 vendor="$PWD/.sparkle/2.11.0"; signer="$vendor/bin/sign_update"
 [[ $("$vendor/bin/generate_keys" --account "$bundle" -p) == "$public" ]] || { echo 'Signing key mismatch. Recover the original key before releasing.'; exit 1; }
 if [[ "$mode" == production ]]; then
-  : "${DESKQUOTE_SIGN_IDENTITY:?Set Developer ID Application identity first.}"
-  : "${DESKQUOTE_NOTARY_PROFILE:?Set notarytool Keychain profile first.}"
+  echo 'PRODUCTION: free ad-hoc signing and EdDSA updates; not Apple-notarized. Gatekeeper may restrict initial installation.'
 else
   echo 'PREVIEW: for your own testing only. Not notarized; do not distribute to other users.'
 fi
@@ -27,24 +26,29 @@ app="$PWD/build/$mode-$version-$build/DeskQuote.app"
 mkdir -p "$PWD/dist"
 work=$(mktemp -d "$PWD/dist/.release.XXXXXXXX")
 trap 'rm -rf -- "$work"' EXIT
-if [[ "$mode" == production ]]; then
-  /usr/bin/ditto -c -k --sequesterRsrc --keepParent "$app" "$work/notarize.zip"
-  xcrun notarytool submit "$work/notarize.zip" --keychain-profile "$DESKQUOTE_NOTARY_PROFILE" --wait --output-format json > "$work/notary.json"
-  python3 - "$work/notary.json" <<'PY'
-import sys,json
-r=json.load(open(sys.argv[1])); print('Notarization:',r.get('status'),'Submission:',r.get('id')); assert r.get('status')=='Accepted', 'Notarization not accepted; inspect with notarytool log'
-PY
-  xcrun stapler staple "$app"
-  xcrun stapler validate "$app"
-  /usr/sbin/spctl --assess --type execute --verbose=2 "$app"
-  rm "$work/notarize.zip" "$work/notary.json"
-fi
+
 /usr/bin/codesign --verify --deep --strict "$app"
 asset="DeskQuote-$version-$build.zip"; tag="v$version"; feed=appcast.xml; actual_bundle="$bundle"
 if [[ "$mode" == preview ]]; then
   asset="DeskQuote-Preview-$version-$build.zip"; tag="preview-v$version-$build"; feed=preview-appcast.xml; actual_bundle="$bundle.preview"
 fi
-/usr/bin/ditto -c -k --sequesterRsrc --keepParent "$app" "$work/$asset"
+# Both channels use the verified metadata-minimized archive format.
+# Preserve executable modes and symlinks. No security attributes are changed on the local app.
+  (cd "$(dirname "$app")"; unset ZIPOPT; /usr/bin/zip -q -X -y -r "$work/$asset" DeskQuote.app)
+  python3 - "$work/$asset" <<'PRIVACY_CHECK'
+import sys, zipfile
+with zipfile.ZipFile(sys.argv[1]) as z:
+    for i in z.infolist():
+        parts = i.filename.split('/')
+        if (parts[0] != 'DeskQuote.app' or any(p in ('__MACOSX', '.DS_Store') or p.startswith('._') for p in parts) or i.extra or i.comment):
+            raise SystemExit('Unexpected archive metadata: ' + i.filename)
+    if z.comment or z.testzip() is not None:
+        raise SystemExit('Unexpected ZIP comment or invalid archive')
+print('ZIP metadata check passed.')
+PRIVACY_CHECK
+  /usr/bin/ditto -x -k "$work/$asset" "$work/verify-app"
+  /usr/bin/codesign --verify --deep --strict "$work/verify-app/DeskQuote.app"
+  rm -rf -- "$work/verify-app"
 /usr/bin/unzip -tq "$work/$asset"
 sig=$("$signer" --account "$bundle" -p "$work/$asset")
 "$signer" --account "$bundle" --verify "$work/$asset" "$sig"
