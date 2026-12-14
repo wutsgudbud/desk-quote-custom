@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><!-- sparkle-sign-warning:
+IMPORTANT: This file was signed by Sparkle. Any modifications to this file requires re-signing this file with generate_appcast or sign_update! The signed signature will be embedded at the end of this file.
+--><rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
+  <channel>
+    <title>Desk Quote Updates</title>
+    <link>https://wutsgudbud.github.io/desk-quote-custom/</link>
+    <description>Desk Quote software updates</description>
+    <sparkle:bundleIdentifier>io.github.wutsgudbud.desk-quote-custom</sparkle:bundleIdentifier>
+    <item>
+      <title>Desk Quote 1.0.0</title>
+      <sparkle:version>5</sparkle:version>
+      <sparkle:shortVersionString>1.0.0</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <pubDate>Mon, 14 Dec 2026 01:41:35 +0000</pubDate>
+      <description>&lt;p&gt;Initial customized release.&lt;br/&gt;Multiple independent desktop quotes, rich text styling, native settings and local backup and recovery.&lt;br/&gt;Includes instant visibility changes and a subtle fade after unlocking.&lt;br/&gt;Adds optional software update checks powered by Sparkle.&lt;br/&gt;Free distribution: ad-hoc signed, not Apple-notarized. Initial installation may be restricted by macOS.&lt;br/&gt;&lt;/p&gt;</description>
+      <enclosure url="https://github.com/wutsgudbud/desk-quote-custom/releases/download/v1.0.0/DeskQuote-1.0.0-5.zip" sparkle:edSignature="iCV24ETAaYmjJ10STv/DKl7ABNukMjfiol2V85RT8aTgaD3Rj1hADIZIxoo5YjHzaKfZPPOnjGspK9NgYwOSCQ==" length="2107465" type="application/octet-stream"></enclosure>
+    </item>
+  </channel>
+</rss><!-- sparkle-signatures:
+edSignature: 2+Yi0U4T7xoXAzMdiCgnkfL65F1a+noNpFL4PnouRNa5q4vJTXU8s96WklrW1C8qsbOw5pjHZnHklkT9jcRsBw==
+length: 1727
+-->
