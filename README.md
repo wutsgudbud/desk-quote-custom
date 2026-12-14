@@ -1,4 +1,4 @@
-# Desk Quote - Personally Customized
+# DeskQuote - Customized
 
 A native macOS menu-bar application for customizable desktop quotes, based on [Desk Quote](https://github.com/gnapse/desk-quote) by Ernesto García (gnapse). The original idea, desktop-overlay foundation, app structure and original icon are credited to García. This extensively modified, unofficial edition is not an upstream release and does not imply endorsement. The original [MIT licence](LICENSE) remains intact. See [CREDITS.txt](CREDITS.txt) for attribution, including [Sparkle](https://sparkle-project.org/).
 
