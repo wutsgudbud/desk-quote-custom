@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><!-- sparkle-sign-warning:
+IMPORTANT: This file was signed by Sparkle. Any modifications to this file requires re-signing this file with generate_appcast or sign_update! The signed signature will be embedded at the end of this file.
+--><rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
+  <channel>
+    <title>Desk Quote Updates</title>
+    <link>https://wutsgudbud.github.io/desk-quote-custom/</link>
+    <description>Desk Quote software updates</description>
+    <sparkle:bundleIdentifier>io.github.wutsgudbud.desk-quote-custom.preview</sparkle:bundleIdentifier>
+    <item>
+      <title>Desk Quote 1.0.1</title>
+      <sparkle:version>4</sparkle:version>
+      <sparkle:shortVersionString>1.0.1</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <pubDate>Mon, 14 Dec 2026 01:17:46 +0000</pubDate>
+      <description>&lt;p&gt;Initial customized release.&lt;br/&gt;Multiple independent desktop quotes, rich text styling, native settings and local backup and recovery.&lt;br/&gt;Includes instant visibility changes and a subtle fade after unlocking.&lt;br/&gt;Adds optional software update checks powered by Sparkle.&lt;br/&gt;&lt;/p&gt;</description>
+      <enclosure url="https://github.com/wutsgudbud/desk-quote-custom/releases/download/preview-v1.0.1-4/DeskQuote-Preview-1.0.1-4.zip" sparkle:edSignature="qsyB/xL9hMjcJRS80QG3BlG91bXoKbMswl3ItD61J/0ttzYfLVg61cfVMlcm4Mn1dwSqRfcXFmNzl9YtJl8kAg==" length="2107478" type="application/octet-stream"></enclosure>
+    </item>
+  </channel>
+</rss><!-- sparkle-signatures:
+edSignature: GwToJ+5gmDuXodlgMdISR9s1QWP47vtoqBf8j2Lba19grgiMBy0IK3940EK+kzuYH1irypOXweqxBH5vQphDAw==
+length: 1639
+-->
