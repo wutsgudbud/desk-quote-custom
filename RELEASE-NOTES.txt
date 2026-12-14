@@ -1,5 +1,7 @@
-Initial customized release.
-Multiple independent desktop quotes, rich text styling, native settings and local backup and recovery.
-Includes instant visibility changes and a subtle fade after unlocking.
-Adds optional software update checks powered by Sparkle.
-Free distribution: ad-hoc signed, not Apple-notarized. Initial installation may be restricted by macOS.
+Desk Quote 1.0.1
+
+Fixed an issue where opening the font picker in whole-quote editing mode could cause the application to become unresponsive.
+
+Both editing modes now provide working font selection, search and favourites.
+
+Existing quotes, formatting, preferences and functionality are preserved.
