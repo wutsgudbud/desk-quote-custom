@@ -32,9 +32,11 @@ assert len(base64.b64decode(c['PublicKey'],validate=True))==32
 # Preview and production use different preference domains, feeds and recovery folders.
 # Preview uses a separate feed and preference domain.
 p.update(CFBundleIdentifier=c['BundleIdentifier']+('.preview' if mode=='preview' else ''),CFBundleShortVersionString=v,CFBundleVersion=b,SUFeedURL=c['FeedURL'],SUPublicEDKey=c['PublicKey'])
+p['CFBundleName']='DeskQuote'
+p['CFBundleDisplayName']='DeskQuote'
 if mode=='preview':
-    p['CFBundleName']='Desk Quote Preview'
-    p['CFBundleDisplayName']='Desk Quote Preview'
+    p['CFBundleName']='DeskQuote Preview'
+    p['CFBundleDisplayName']='DeskQuote Preview'
     p['SUEnableAutomaticChecks']=False
     p['SUFeedURL']=c['FeedURL'].replace('/appcast.xml','/preview-appcast.xml')
 pathlib.Path(out).write_bytes(plistlib.dumps(p,sort_keys=False))

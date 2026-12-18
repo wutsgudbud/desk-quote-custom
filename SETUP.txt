@@ -39,9 +39,11 @@ Keep the original MIT licence and credit. Use a private/noreply commit email.
 
 4. INSTALLATION AND PERSONAL SETTINGS
 Quit all editions before switching. Export personal quotes and settings using
-General > Backup > Export in the old app. Keep that JSON private. Install
-one production DeskQuote.app in ~/Applications, then import the JSON via
-General > Backup > Import. Verify quotes, formatting, positions and effects;
+the backup export in the old app. Keep that JSON private. Install one
+production DeskQuote.app in /Applications. Prefer the signed production update
+for an existing installation; it retains the stable preference domain. If
+restoring a JSON backup, use Settings > App Settings > Import… in DeskQuote
+1.1.0. Verify quotes, formatting, positions and effects;
 re-enable launch at login only for the production app. Test updates and restart.
 Do not delete the old app or test builds until migration and backups are verified.
 The stable preferences domain is the production bundle identifier; recovery is
