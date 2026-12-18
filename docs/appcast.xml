@@ -7,16 +7,16 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <description>Desk Quote software updates</description>
     <sparkle:bundleIdentifier>io.github.wutsgudbud.desk-quote-custom</sparkle:bundleIdentifier>
     <item>
-      <title>Desk Quote 1.0.1</title>
-      <sparkle:version>7</sparkle:version>
-      <sparkle:shortVersionString>1.0.1</sparkle:shortVersionString>
+      <title>Desk Quote 1.1.0</title>
+      <sparkle:version>51</sparkle:version>
+      <sparkle:shortVersionString>1.1.0</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-      <pubDate>Mon, 14 Dec 2026 03:15:00 +0000</pubDate>
-      <description>&lt;p&gt;Desk Quote 1.0.1&lt;br/&gt;&lt;br/&gt;Fixed an issue where opening the font picker in whole-quote editing mode could cause the application to become unresponsive.&lt;br/&gt;&lt;br/&gt;Both editing modes now provide working font selection, search and favourites.&lt;br/&gt;&lt;br/&gt;Existing quotes, formatting, preferences and functionality are preserved.&lt;br/&gt;&lt;/p&gt;</description>
-      <enclosure url="https://github.com/wutsgudbud/desk-quote-custom/releases/download/v1.0.1/DeskQuote-1.0.1-7.zip" sparkle:edSignature="IxWX21hoxucLdPi0vpyCvlq/4NaWMD+16qHJAODPomKYjAHjRg+xx87+ddxwSHt0HrQxw6yPdtxL+OLOwuanDA==" length="2114893" type="application/octet-stream"></enclosure>
+      <pubDate>Fri, 18 Dec 2026 17:17:45 +0000</pubDate>
+      <description>&lt;p&gt;DeskQuote 1.1.0&lt;br/&gt;&lt;br/&gt;A redesigned desktop quote workspace with more precise typography, placement and appearance controls.&lt;br/&gt;&lt;br/&gt;What&amp;#x27;s new&lt;br/&gt;- Responsive native workspace with Quotes, Text and Appearance panels, independent column scrolling, a compact quote library at narrow window sizes, and a read-only full-quote overview.&lt;br/&gt;- Unified whole-quote and individual-text formatting with improved font selection, independent editor zoom, per-text opacity, highlighting, strikethrough, subscript and superscript.&lt;br/&gt;- Word and paragraph spacing, display-only capitalization, prefix and suffix, and justified alignment.&lt;br/&gt;- Custom positioning with proportional, top, centre and bottom vertical anchors, plus precise preset positioning.&lt;br/&gt;- Stroke modes (outline or hollow), separate shadow or glow effects; adaptive text and effect colours; and customizable quote backgrounds with opacity, rounded corners and individual padding.&lt;br/&gt;- Custom quote rotation intervals, a default font family setting, compact settings and menu-bar controls, and local import/export and recovery.&lt;br/&gt;&lt;br/&gt;Compatibility and updates&lt;br/&gt;- Built for macOS 14 or later on Apple silicon and Intel.&lt;br/&gt;- Uses the existing signed Sparkle update channel. This unofficial customized edition is ad-hoc signed, not Apple-notarized; macOS may restrict an initial installation.&lt;br/&gt;- Existing backup format remains version 1; the release is designed to retain previously saved quotes and preferences.&lt;br/&gt;&lt;br/&gt;This edition remains based on Desk Quote by Ernesto García (gnapse), under the MIT licence. No account, advertising or analytics has been added. Optional update checks and downloads contact the configured GitHub services.&lt;br/&gt;&lt;/p&gt;</description>
+      <enclosure url="https://github.com/wutsgudbud/desk-quote-custom/releases/download/v1.1.0/DeskQuote-1.1.0-51.zip" sparkle:edSignature="b6L0/PgeFVbUWU0D534VhhZ1RMnqpiyL93Q62VXhtUD5PsitfqmH+PmIFgSs6TihM5r1N/BwK0yVmeiL7Sy8Ag==" length="3041152" type="application/octet-stream"></enclosure>
     </item>
   </channel>
 </rss><!-- sparkle-signatures:
-edSignature: 4Z/5yqncq+T2yKdzBGdzkGU2yFzn+sRgwNVVIRovuR5w2kgtauFehLZoF0PprwGPMEUMPV57ZqyaRZxwStk7Aw==
-length: 1681
+edSignature: uHHvwZLMxJXEdtsBB9jUa5fOzss2Hr4B8wXCq+r2/VV6gmIik2I9PEpC40mH+Mur8HWJcFlo/NDYgszY29d0Cw==
+length: 3154
 -->
